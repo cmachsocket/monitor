@@ -23,6 +23,11 @@
         "uuid": "9e3e96484232ff00",
         "title": "Monitor",
         "zIndex": 1
+      },
+      "4225158bc6fe7332": {
+        "uuid": "4225158bc6fe7332",
+        "title": "Board1",
+        "zIndex": 2
       }
     },
     "schematics": {
@@ -31,8 +36,16 @@
         "name": "Schematic_monitor",
         "board": "9e3e96484232ff00",
         "source": "",
-        "version": "1798123246445",
-        "updateTime": 1798123246445
+        "version": "1798134627564",
+        "updateTime": 1798134627564
+      },
+      "9f81837009222d14": {
+        "uuid": "9f81837009222d14",
+        "name": "Schematic1",
+        "board": "4225158bc6fe7332",
+        "source": "",
+        "version": "1798131000189",
+        "updateTime": 1798131000189
       }
     },
     "sheets": {
@@ -42,8 +55,17 @@
         "schematic_uuid": "cade7c03127dfcf2",
         "zIndex": 1,
         "source": "",
-        "version": "1798123246445",
-        "updateTime": 1798123246445
+        "version": "1798134627564",
+        "updateTime": 1798134627564
+      },
+      "ad74fcf123fe6ee6": {
+        "uuid": "ad74fcf123fe6ee6",
+        "title": "P1",
+        "schematic_uuid": "9f81837009222d14",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798131000189",
+        "updateTime": 1798131000189
       }
     },
     "pcbs": {
@@ -53,8 +75,17 @@
         "board": "9e3e96484232ff00",
         "parent_uuid": "",
         "source": "",
-        "version": "1798123250598",
-        "updateTime": 1798123250598
+        "version": "1798123731658",
+        "updateTime": 1798123731658
+      },
+      "e6984e26dad42f5e": {
+        "uuid": "e6984e26dad42f5e",
+        "title": "PCB1",
+        "board": "4225158bc6fe7332",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798131000494",
+        "updateTime": 1798131000494
       }
     },
     "panels": {
