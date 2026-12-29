@@ -1,0 +1,32 @@
+* VCC rail decoupling / load step (U8 module 3V3 output -> VCC net)
+* VCC caps: C16 10uF (boost input at L1), C9 1uF (FPC1), C4 1uF (U6), C1/C2 100nF (U2/U4)
+* Decoupling analysis: LDO output impedance/loop assumed ideal below ~20kHz;
+*   high-frequency pulses supplied by board caps. Trace U8.10->C16 ~100mm, 0.508mm wide ~0.1 ohm.
+.param rsrc=0.05
+Vsrc vsrc 0 3.3
+Rsrc vsrc vcc {rsrc}
+Cmod vcc 0 10u
+* board decoupling
+Rtr vcc c16n 0.1
+C16 c16n 0 10u
+C9 vcc 0 1u
+C4 vcc 0 1u
+C1 vcc 0 100n
+C2 vcc 0 100n
+* static loads
+Ibase vcc 0 2m
+* EPD boost switching current at 100kHz, D=0.40, peak ~132mA (avg 53mA)
+Iboost vcc 0 PULSE(0 132m 1u 100n 100n 3.9u 10u)
+* EPD panel source-driver pulse: 30mA, 1ms every 10ms
+Iepd vcc 0 PULSE(0 30m 1m 1u 1u 1m 10m)
+.options method=gear reltol=1e-4 abstol=1e-12 vntol=1e-6
+.tran 50n 12m 0 50n uic
+.control
+run
+meas tran vcc_avg AVG v(vcc) FROM=10m TO=12m
+meas tran vcc_min MIN v(vcc) FROM=100u TO=12m
+meas tran vcc_rip PP v(vcc) FROM=10m TO=11m
+meas tran vcc_min_burst MIN v(vcc) FROM=1.2m TO=2.5m
+meas tran vcc_hi_burst PP v(vcc) FROM=1m TO=2.5m
+.endc
+.end
