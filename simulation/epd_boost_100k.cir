@@ -1,0 +1,48 @@
+* EPD boost + VGL charge pump (Monitor board, board netlist topology)
+* VCC -> L1(47u, DCR 2.46) -> SW($1N107) -> Q1 drain
+* Q1 gate=GDR (R11 10k pulldown), source=RESE -> R12 2.2 -> GND
+* D1: SW(anode) -> VGH(cathode), C19 1u on VGH
+* C17 1u: SW - MID($1N108)
+* D3: MID(anode) -> GND(cathode)  (clamp)
+* D2: VGL(anode) -> MID(cathode)  (negative pump), C18 1u on VGL
+.param fsw=100k duty=0.40
+VCC vcc 0 3.3
+C16 vcc 0 10u
+* gate drive pulse 0..3.3V
+Vgdr gdr 0 PULSE(0 3.3 1u 20n 20n {duty/fsw} {1/fsw})
+R11 gdr 0 10k
+* Q1 SI1304BDL: NMOS, Vto 0.9 typ, Rds ~2.1 ohm @ 2.5V (model with KP)
+M1 sw gdr rese rese NMOS
+.model NMOS NMOS(LEVEL=1 VTO=0.9 KP=0.25 LAMBDA=0.02)
+R12 rese 0 2.2
+* L1 47uH + DCR 2.46 ohm IN SERIES (n1 = internal node)
+L1 vcc n1 47u
+Rdc1 n1 sw 2.46
+* diodes MS05A40LWT ~ MBR0530 class (SOD-523, 40V 500mA, Vf 370mV @ low I)
+.model DM D(IS=5e-8 N=1.05 RS=0.15 CJO=15p VJ=0.3 M=0.4)
+D1 sw vgh DM
+C19 vgh 0 1u
+C17 sw mid 1u
+D3 mid 0 DM
+D2 vgl mid DM
+C18 vgl 0 1u
+* EPD panel load: IST7513 gate/source drivers draw little DC; use 100k bleeder
+Rload1 vgh 0 100k
+Rload2 vgl 0 100k
+.options method=gear reltol=1e-3 abstol=1e-9 vntol=1e-4
+.tran 0.5u 5m 0 0.5u uic
+.control
+run
+meas tran vgh_avg AVG v(vgh) FROM=4m TO=5m
+meas tran vgl_avg AVG v(vgl) FROM=4m TO=5m
+meas tran sw_max MAX v(sw)
+meas tran sw_min MIN v(sw)
+meas tran il_avg AVG i(l1) FROM=4m TO=5m
+meas tran il_max MAX i(l1) FROM=4m TO=5m
+meas tran il_min MIN i(l1) FROM=4m TO=5m
+meas tran mid_max MAX v(mid) FROM=4m TO=5m
+meas tran mid_min MIN v(mid) FROM=4m TO=5m
+meas tran rese_avg AVG v(rese) FROM=4m TO=5m
+meas tran vcc_i AVG i(vcc) FROM=4m TO=5m
+.endc
+.end

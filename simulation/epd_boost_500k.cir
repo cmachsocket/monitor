@@ -1,0 +1,32 @@
+* EPD boost + VGL charge pump, fsw sweep via param
+.param fsw=500k duty=0.40
+VCC vcc 0 3.3
+C16 vcc 0 10u
+Vgdr gdr 0 PULSE(0 3.3 1u 20n 20n {duty/fsw} {1/fsw})
+R11 gdr 0 10k
+M1 sw gdr rese rese NMOS
+.model NMOS NMOS(LEVEL=1 VTO=0.9 KP=0.25 LAMBDA=0.02)
+R12 rese 0 2.2
+L1 vcc n1 47u
+Rdc1 n1 sw 2.46
+.model DM D(IS=5e-8 N=1.05 RS=0.15 CJO=15p VJ=0.3 M=0.4)
+D1 sw vgh DM
+C19 vgh 0 1u
+C17 sw mid 1u
+D3 mid 0 DM
+D2 vgl mid DM
+C18 vgl 0 1u
+Rload1 vgh 0 100k
+Rload2 vgl 0 100k
+.options method=gear reltol=1e-3 abstol=1e-9 vntol=1e-4
+.tran 0.2u 4m 0 0.2u uic
+.control
+run
+meas tran vgh_avg AVG v(vgh) FROM=3m TO=4m
+meas tran vgl_avg AVG v(vgl) FROM=3m TO=4m
+meas tran il_max MAX i(l1) FROM=3m TO=4m
+meas tran il_avg AVG i(l1) FROM=3m TO=4m
+meas tran vgh_rip PP v(vgh) FROM=3m TO=4m
+meas tran t_rise WHEN v(vgh)=0.9*19.9
+.endc
+.end
