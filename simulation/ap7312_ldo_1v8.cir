@@ -1,0 +1,37 @@
+* AP7312-1833 LDO OUT1 (1.8V) + 1V8 rail: U6.6 -> C6, C20, R13/C21 -> U3 (TSL25853)
+* VCC = U8 module 3V3 output; battery -> U8 (module LDO RS3236-3.3, 500mA)
+* U6 pinout per schematic: 1=OUT2 (grounded, disabled), 2=GND, 3=EN2 (GND),
+*   4=EN1 (VCC, always on), 5=IN (VCC), 6=OUT1 (1V8)
+* Behavioral LDO: I = clamp(gm*(1.8 - Vout), 0, 150mA); Iq 60uA typ; startup 60us
+.param gm=10 ilim=0.30
+VCC vcc 0 PWL(0 0 5u 0 15u 3.3)
+Riq vcc 0 55k
+* pass element
+Bpass vcc out1 I = max(0, min(ilim, gm*(1.8 - v(out1))))
+* output caps: C6 1uF at U6.6 (close), C20 4.7uF along the rail (via ~20mm 0.254mm trace ~0.02 ohm)
+Rtr out1 out2 0.02
+C6 out1 0 1u
+C20 out2 0 4.7u
+* R13 22 ohm + C21 1uF -> U3.1 ($1N139)
+R13 out2 f 22
+C21 f 0 1u
+* TSL25853 1.8V load: 0 -> 0.3mA step at 200us, then a 5mA pulse at 400us (stress)
+Iu3 f 0 PWL(0 0 199u 0 201u 0.3m 399u 0.3m 401u 5m 700u 5m 702u 0.3m)
+.options method=gear reltol=1e-4 abstol=1e-12 vntol=1e-6
+.tran 0.1u 0.55m 0 0.1u uic
+.control
+run
+meas tran vout1_final FIND v(out1) AT=199u
+meas tran vf_final FIND v(f) AT=199u
+meas tran vout_min1 MIN v(out1) FROM=199u TO=250u
+meas tran vout_min2 MIN v(out2) FROM=199u TO=250u
+meas tran vf_min1 MIN v(f) FROM=199u TO=250u
+meas tran vf_min2 MIN v(f) FROM=400u TO=450u
+let r13v = v(out2)-v(f)
+meas tran r13_drop MAX r13v FROM=199u TO=450u
+meas tran vout_drop2 MIN v(out1) FROM=400u TO=450u
+meas tran i_in_peak MIN i(vcc) FROM=0 TO=60u
+meas tran t_rise WHEN v(out1)=1.62
+meas tran i_in_avg AVG i(vcc) FROM=100u TO=199u
+.endc
+.end
