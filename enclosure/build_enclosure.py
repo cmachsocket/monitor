@@ -169,9 +169,11 @@ def lid_display_cuts(lid):
     """Display pocket + AA window + FPC tail slot in the lid. The tail slot
     runs from the panel bottom into the lid cavity and joins the right-wall
     FPC1 opening so the folded tail can turn to the connector."""
-    # AA window through the lid
+    # AA window fully through the lid top plate (the lid inner face is at
+    # LID_INNER_Z); the shallow pocket only removes the panel thickness so a
+    # window starting at POCKET_Z would leave a 0.9 mm skin blocking the view
     wx0, wx1, wy0, wy1 = EPD_WINDOW
-    lid = lid.cut(box(wx0, wx1, wy0, wy1, POCKET_Z - 0.1, LID_Z_TOP + 0.1))
+    lid = lid.cut(box(wx0, wx1, wy0, wy1, LID_INNER_Z - 0.1, LID_Z_TOP + 0.1))
     # shallow pocket for the panel body; the top edge is flush with the
     # outer face of the USB-C wall (panel sits on a 1.0 mm shelf there), the
     # bottom edge opens into the tail slot so the tail is not pinched
