@@ -103,7 +103,7 @@ POCKET_Z = LID_Z_TOP - EPD_POCKET_DEPTH
 # into corner posts. Wire slot in the top (Y-) bay wall lets the battery
 # lead run to the U5 connector on the top wall.
 BAY_H = 5.8                        # battery cavity height (cell 5.0 + 0.8)
-BAT_DOOR_T = 1.6                   # battery door thickness
+BAT_DOOR_T = 2.0                   # battery door thickness (>=2 mm for SLA/MJF min-size rule)
 BAY_BOT = -FLOOR - BAY_H - BAT_DOOR_T   # -9.0 outer bottom
 BAY_TOP = -FLOOR                   # -1.6, = underside of the base floor
 DOOR_TOP = BAY_TOP - BAY_H         # -7.4
