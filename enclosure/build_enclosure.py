@@ -2,7 +2,7 @@
 """Parametric enclosure for the 40x40 mm Monitor board (Super-NRF52840 + EPD).
 
 Run with CadQuery:
-    /tmp/opencode/cadenv/bin/python enclosure/build_enclosure.py
+    ~/uvenv/bin/python enclosure/build_enclosure.py
 
 Coordinate system (all mm):
     X: 0..40  board left -> right   (board_x - 0.066)
@@ -82,9 +82,9 @@ EPD_W, EPD_H = 31.8, 37.32       # panel outline (X width, Y height)
 EPD_T = 0.85                     # panel thickness
 EPD_AA = 27.0                    # active area side
 EPD_BORDER = 2.4                 # left/right/top border
-EPD_POCKET_CLR = 0.25            # pocket clearance per side
+EPD_POCKET_CLR = 0.2             # pocket clearance per side
 EPD_POCKET_DEPTH = 0.6           # pocket floor above lid inner face (1.0 mm left)
-EPD_X = 8.0                      # panel left edge
+EPD_X = 5.2                      # panel left edge; shifted 2.8 mm left to clear the NE lid sleeve
 EPD_Y = OUT_MIN                 # panel top edge flush with the lid outer face (Y=-2)
 EPD_X1, EPD_Y1 = EPD_X + EPD_W, EPD_Y + EPD_H
 EPD_AA_X0, EPD_AA_Y0 = EPD_X + EPD_BORDER, EPD_Y + EPD_BORDER
@@ -94,6 +94,12 @@ TAIL_X0, TAIL_X1 = EPD_X1 - TAIL_RIGHT_OFF - TAIL_W, EPD_X1 - TAIL_RIGHT_OFF
 EPD_WINDOW = (EPD_AA_X0, EPD_AA_X0 + EPD_AA, EPD_AA_Y0, EPD_AA_Y0 + EPD_AA)
 LID_Z_TOP = LID_INNER_Z + LID_T  # 10.6
 POCKET_Z = LID_Z_TOP - EPD_POCKET_DEPTH
+# The NE screw head sits under the display's inactive border. Recess it below
+# the panel underside and use a shorter screw; the other three counterbores
+# retain the standard depth.
+EPD_CORNER_HEAD_H = 1.6
+EPD_CORNER_HEAD_CLR = 0.3
+EPD_CORNER_CBORE_DEPTH = LID_Z_TOP - (POCKET_Z - EPD_CORNER_HEAD_CLR - EPD_CORNER_HEAD_H)
 
 # 1S LiPo battery bay (502030: 5.0 x 20 x 30 mm, ~250-300 mAh; or 402030
 # 4.0 x 20 x 30 mm, ~200-250 mAh), MX1.25-2P plug. The bay is a tray under
@@ -255,9 +261,10 @@ def make_lid():
     for x, y in HOLES:
         lid = lid.union(cyl(x, y, BOSS_R, BOARD_TOP, LID_INNER_Z + 0.1))
     # screw clearance holes with counterbore
-    for x, y in HOLES:
+    for i, (x, y) in enumerate(HOLES):
         lid = lid.cut(cyl(x, y, LID_HOLE_R, BOARD_TOP - 0.2, LID_OUTER_Z + 0.2))
-        lid = lid.cut(cyl(x, y, CBORE_R, LID_OUTER_Z - CBORE_DEPTH, LID_OUTER_Z + 0.2))
+        cbore_depth = EPD_CORNER_CBORE_DEPTH if i == 1 else CBORE_DEPTH
+        lid = lid.cut(cyl(x, y, CBORE_R, LID_OUTER_Z - cbore_depth, LID_OUTER_Z + 0.2))
     # UV sensor aperture + light baffle
     ux, uy = UV_CENTER
     lid = lid.cut(cyl(ux, uy, UV_R, LID_INNER_Z - 0.1, LID_OUTER_Z + 0.2))

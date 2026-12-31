@@ -1,0 +1,254 @@
+{
+  "parts": {
+    "base": {
+      "valid": true,
+      "volume": 6585.089946732313,
+      "bbox": [
+        -2.0,
+        45.8,
+        -2.0,
+        42.0,
+        -9.4,
+        3.200000000000001
+      ],
+      "solids": 1
+    },
+    "lid": {
+      "valid": true,
+      "volume": 4354.694795241325,
+      "bbox": [
+        -2.0,
+        47.4,
+        -2.0,
+        42.0,
+        2.5,
+        10.600000099999999
+      ],
+      "solids": 1
+    },
+    "door": {
+      "valid": true,
+      "volume": 3208.977703814361,
+      "bbox": [
+        -0.2,
+        40.199999999999996,
+        -0.2,
+        40.199999999999996,
+        -9.4,
+        -7.4
+      ],
+      "solids": 1
+    },
+    "panel": {
+      "valid": true,
+      "volume": 1008.7595999999996,
+      "bbox": [
+        5.0,
+        42.32,
+        4.23,
+        36.03,
+        7.9,
+        8.75
+      ],
+      "solids": 1
+    },
+    "connector": {
+      "valid": true,
+      "volume": 145.28799999999993,
+      "bbox": [
+        34.24,
+        40.04,
+        12.34,
+        27.94,
+        2.5,
+        4.5
+      ],
+      "solids": 1
+    },
+    "board": {
+      "valid": true,
+      "volume": 2560.0,
+      "bbox": [
+        0.0,
+        40.0,
+        0.0,
+        40.0,
+        0.9,
+        2.5
+      ],
+      "solids": 1
+    }
+  },
+  "checks": {
+    "base_lid_overlap": 0.0,
+    "base_door_overlap": 0.0,
+    "panel_lid_overlap": 0.0,
+    "panel_base_overlap": 0.0,
+    "panel_connector_overlap": 0.0,
+    "panel_board_overlap": 0.0,
+    "board_lid_overlap": 0.0,
+    "board_base_overlap": 0.0,
+    "connector_lid_overlap": 0.0,
+    "connector_base_overlap": 0.0,
+    "aa_flare_lower_is_open": true,
+    "aa_flare_top_land_is_solid": true,
+    "component_blocker_count": 43,
+    "component_lid_intersections": [],
+    "component_panel_intersections": [],
+    "component_max_assumed_top_non_switch": 6.5,
+    "component_MAX_assumed_top_switch_U7": 7.2,
+    "component_to_shelf_bottom_clearance_non_switch": 0.40000000000000036,
+    "component_to_panel_clearance_non_switch": 1.4000000000000004,
+    "component_to_panel_clearance_switch_U7": 0.7000000000000002,
+    "screw_lid_M2x12": {
+      "bearing_z": 9.799999999999999,
+      "tip_z": -2.200000000000001,
+      "boss_top_z": 0.9,
+      "pilot_bottom_z": -3.2,
+      "thread_engagement": 3.100000000000001,
+      "tip_clearance_to_pilot_bottom": 0.9999999999999991,
+      "wall_to_battery_pilot_top": 1.4000000000000004
+    },
+    "screw_door_M2x3": {
+      "bearing_z": -8.6,
+      "tip_z": -5.6,
+      "post_top_z": -7.4,
+      "pilot_bottom_z": -4.6000000000000005,
+      "thread_engagement": 1.8000000000000007,
+      "tip_clearance_to_pilot_bottom": 0.9999999999999991,
+      "pilot_length_in_post": 2.8
+    },
+    "panel_roof_thickness": 1.4000000000000004,
+    "panel_to_roof_clearance_nominal": 0.4499999999999993,
+    "panel_to_roof_clearance_max_sheet_tol": 0.29999999999999893,
+    "main_right_wall_above_panel": 1.6300000000000026,
+    "ear_wall_thickness": 1.6000000000000014,
+    "chamber_roof_thickness": 1.549999999999999,
+    "chamber_y_clearance_each_side": 1.3200000000000003,
+    "fpc_tip_insertion_depth": 5.5,
+    "fpc_stiffener_outside_mouth_nominal": 0.5,
+    "fpc_stiffener_outside_mouth_range": [
+      0.2,
+      0.8
+    ],
+    "fpc_tail_total_range": [
+      14.0,
+      14.6
+    ],
+    "fpc_stiffener_range": [
+      5.7,
+      6.3
+    ],
+    "fpc_flexible_range": [
+      7.7,
+      8.9
+    ]
+  },
+  "fpc": {
+    "short_worst_total14.0_stiff6.3_flex7.7": {
+      "target_flex_len": 7.7,
+      "stiffener_len": 6.3,
+      "stiffener_start_x": 40.839999999999996,
+      "stiffener_outside_mouth": 0.7999999999999972,
+      "R": 1.7,
+      "a_out": 0.0896462444486743,
+      "vertical_b": 0.6999999999999997,
+      "flex_path_length": 7.699389943703474,
+      "total_tail_length": 13.999389943703473,
+      "rightmost_centerline_x": 44.109646244448676,
+      "rightmost_outer_x": 44.259646244448675,
+      "clearance_to_chamber_inner_wall": 1.5403537555513225,
+      "bbox": [
+        34.54,
+        44.259645590460195,
+        13.82,
+        26.32,
+        3.5,
+        7.900000000000002
+      ],
+      "valid": true,
+      "overlap_lid": 0.0,
+      "overlap_base": 0.0,
+      "overlap_panel": 0.0,
+      "overlap_connector": 0.0,
+      "clearance_to_shelf_top": 0.2999999999999998,
+      "clearance_to_chamber_roof": 1.1499999999999986,
+      "clearance_to_chamber_side_y": 1.3200000000000003
+    },
+    "nominal_total14.3_stiff6.0_flex8.3": {
+      "target_flex_len": 8.3,
+      "stiffener_len": 6.0,
+      "stiffener_start_x": 40.54,
+      "stiffener_outside_mouth": 0.5,
+      "R": 1.7,
+      "a_out": 0.239646244448676,
+      "vertical_b": 0.6999999999999997,
+      "flex_path_length": 8.299389943703481,
+      "total_tail_length": 14.299389943703481,
+      "rightmost_centerline_x": 44.25964624444868,
+      "rightmost_outer_x": 44.40964624444868,
+      "clearance_to_chamber_inner_wall": 1.3903537555513168,
+      "bbox": [
+        34.54,
+        44.4096455904602,
+        13.82,
+        26.32,
+        3.5,
+        7.900000000000002
+      ],
+      "valid": true,
+      "overlap_lid": 0.0,
+      "overlap_base": 0.0,
+      "overlap_panel": 0.0,
+      "overlap_connector": 0.0,
+      "clearance_to_shelf_top": 0.2999999999999998,
+      "clearance_to_chamber_roof": 1.1499999999999986,
+      "clearance_to_chamber_side_y": 1.3200000000000003
+    },
+    "long_worst_total14.6_stiff5.7_flex8.9": {
+      "target_flex_len": 8.9,
+      "stiffener_len": 5.7,
+      "stiffener_start_x": 40.24,
+      "stiffener_outside_mouth": 0.20000000000000284,
+      "R": 1.7,
+      "a_out": 0.38964624444867724,
+      "vertical_b": 0.6999999999999997,
+      "flex_path_length": 8.899389943703476,
+      "total_tail_length": 14.599389943703475,
+      "rightmost_centerline_x": 44.40964624444868,
+      "rightmost_outer_x": 44.55964624444868,
+      "clearance_to_chamber_inner_wall": 1.2403537555513182,
+      "bbox": [
+        34.54,
+        44.5596455904602,
+        13.82,
+        26.32,
+        3.5,
+        7.900000000000002
+      ],
+      "valid": true,
+      "overlap_lid": 0.0,
+      "overlap_base": 0.0,
+      "overlap_panel": 0.0,
+      "overlap_connector": 0.0,
+      "clearance_to_shelf_top": 0.2999999999999998,
+      "clearance_to_chamber_roof": 1.1499999999999986,
+      "clearance_to_chamber_side_y": 1.3200000000000003
+    }
+  },
+  "support": {
+    "left_border_1": true,
+    "top_border_1": true,
+    "bottom_border_1": true,
+    "right_border_upper": true,
+    "right_border_lower": true,
+    "aa_open": false,
+    "tail_gap": false,
+    "switch_gap": false,
+    "left_bridge_top": true,
+    "left_bridge_bottom": true,
+    "uv_baffle": false,
+    "aa_flare_lower_has_material": false,
+    "aa_flare_top_has_material": true
+  }
+}

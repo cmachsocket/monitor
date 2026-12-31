@@ -32,7 +32,8 @@ for ob in (base, lid):
     ob.location = (ob.location.x - 20.0, ob.location.y - 20.0, ob.location.z + 5.0)
 
 # e-paper panel placeholder (1.54": 31.8 x 37.32 x 0.85)
-PANEL_C = (8.0 + 31.8 / 2 - 20.0, -2.0 + 37.32 / 2 - 20.0, 5.0 + 10.6 - 0.6 + 0.43)
+EPD_X = 5.2
+PANEL_C = (EPD_X + 31.8 / 2 - 20.0, -2.0 + 37.32 / 2 - 20.0, 5.0 + 10.6 - 0.6 + 0.43)
 bpy.ops.mesh.primitive_cube_add(size=1, location=PANEL_C)
 panel = bpy.context.active_object
 panel.name = "epd_panel"
@@ -46,7 +47,7 @@ aa.name = "epd_aa"
 aa.scale = (27.0, 27.0, 0.02)
 aa.data.materials.append(mat("epd_aa", (0.86, 0.86, 0.82), 0.35))
 # FPC tail placeholder: 12.5 wide, folds from panel bottom (Y=37.52) down to Z~4.4
-tail_x = 8.0 + 31.8 - 9.59 - 12.5 / 2 - 20.0
+tail_x = EPD_X + 31.8 - 9.59 - 12.5 / 2 - 20.0
 tail_y = -2.0 + 37.32 - 20.0
 bpy.ops.mesh.primitive_cube_add(size=1, location=(tail_x, tail_y + 0.9, 5.0 + 10.6 - 0.6 + 0.25))
 t1 = bpy.context.active_object
